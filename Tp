@@ -1,0 +1,137 @@
+--====================================================--
+--  TP GUI by Kirpro (con CFrames ya incluidos)
+--====================================================--
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Tus CFrames:
+local EventTP = CFrame.new(
+    -113.261673, 4.39530134, -4.74110603,
+    0.99998033, 1.3569232e-08, 0.0062701893,
+    -1.39174965e-08, 1, 5.54992745e-08,
+    -0.0062701893, -5.55854491e-08, 0.99998033
+)
+
+local GearTP = CFrame.new(
+    -286.208771, 2.99999976, -12.8814096,
+    0.00235720514, -5.97171095e-08, 0.999997199,
+    -6.30282742e-08, 1, 5.98658474e-08,
+    -0.999997199, -6.31692174e-08, 0.00235720514
+)
+
+--====================================================--
+--  FUNCIÓN DE TP (forzado, anti-anticheat)
+--====================================================--
+local function ForceTP(cf)
+    local char = player.Character or player.CharacterAdded:Wait()
+    local hrp = char:WaitForChild("HumanoidRootPart")
+
+    -- Forzar CFrame varias veces
+    for i = 1, 20 do
+        hrp.CFrame = cf
+        task.wait(0.01)
+    end
+end
+
+--====================================================--
+--  GUI PRINCIPAL
+--====================================================--
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "KirproTPGUI"
+
+-- Botón circular para abrir/cerrar
+local openBtn = Instance.new("TextButton", gui)
+openBtn.Size = UDim2.new(0, 50, 0, 50)
+openBtn.Position = UDim2.new(0, 20, 0.5, -25)
+openBtn.BackgroundColor3 = Color3.fromRGB(255, 200, 50)
+openBtn.Text = "TP"
+openBtn.TextSize = 20
+openBtn.Font = Enum.Font.GothamBold
+openBtn.TextColor3 = Color3.new(0,0,0)
+openBtn.BorderSizePixel = 0
+openBtn.ZIndex = 5
+openBtn.AutoButtonColor = true
+openBtn.ClipsDescendants = true
+
+-- Hacerlo circular
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(1, 0)
+
+-- Frame de la GUI
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 250, 0, 160)
+main.Position = UDim2.new(0.5, -125, 0.4, -80)
+main.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+main.BorderSizePixel = 0
+main.Visible = false
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 15)
+
+-- Título
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, -40, 0, 30)
+title.Position = UDim2.new(0, 10, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "TP Menu"
+title.TextSize = 20
+title.Font = Enum.Font.GothamBold
+title.TextColor3 = Color3.new(1,1,1)
+
+-- Botón X
+local close = Instance.new("TextButton", main)
+close.Size = UDim2.new(0, 30, 0, 30)
+close.Position = UDim2.new(1, -35, 0, 5)
+close.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+close.Text = "X"
+close.Font = Enum.Font.GothamBold
+close.TextSize = 18
+close.TextColor3 = Color3.new(1,1,1)
+close.BorderSizePixel = 0
+Instance.new("UICorner", close).CornerRadius = UDim.new(0, 8)
+
+-- Botón EVENT
+local eventBtn = Instance.new("TextButton", main)
+eventBtn.Size = UDim2.new(1, -40, 0, 45)
+eventBtn.Position = UDim2.new(0, 20, 0, 50)
+eventBtn.BackgroundColor3 = Color3.fromRGB(90, 140, 255)
+eventBtn.Text = "Event"
+eventBtn.Font = Enum.Font.GothamBold
+eventBtn.TextSize = 18
+eventBtn.TextColor3 = Color3.new(1,1,1)
+eventBtn.BorderSizePixel = 0
+Instance.new("UICorner", eventBtn).CornerRadius = UDim.new(0, 10)
+
+-- Botón GEAR
+local gearBtn = Instance.new("TextButton", main)
+gearBtn.Size = UDim2.new(1, -40, 0, 45)
+gearBtn.Position = UDim2.new(0, 20, 0, 100)
+gearBtn.BackgroundColor3 = Color3.fromRGB(255, 120, 80)
+gearBtn.Text = "Gear"
+gearBtn.Font = Enum.Font.GothamBold
+gearBtn.TextSize = 18
+gearBtn.TextColor3 = Color3.new(1,1,1)
+gearBtn.BorderSizePixel = 0
+Instance.new("UICorner", gearBtn).CornerRadius = UDim.new(0, 10)
+
+--====================================================--
+--  FUNCIONES BOTONES
+--====================================================--
+
+openBtn.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+close.MouseButton1Click:Connect(function()
+    main.Visible = false
+end)
+
+eventBtn.MouseButton1Click:Connect(function()
+    ForceTP(EventTP)
+end)
+
+gearBtn.MouseButton1Click:Connect(function()
+    ForceTP(GearTP)
+end)
